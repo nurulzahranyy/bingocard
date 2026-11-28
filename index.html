@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Bingo Challenge — BBPOM Mataram</title>
+  <meta name="description" content="Interactive English vocabulary bingo game for the BBPOM Mataram English learning session.">
+  <!-- Nunito is optional: if there is no internet connection the page falls back to the system font. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#board">Skip to the bingo board</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <!--
+        LOGO PLACEHOLDER
+        Replace the whole <div class="brand-logo"> below with your logo, e.g.:
+        <img class="brand-logo" src="logo-bbpom.png" alt="BBPOM Mataram">
+      -->
+      <div class="brand-logo" role="img" aria-label="BBPOM Mataram logo placeholder">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="12" fill="#1B2A4A"/>
+          <path d="M14 30l6-12 5 9 3-5 6 8" fill="none" stroke="#FCE9A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="33" cy="16" r="3" fill="#CFE7F7"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <p class="brand-org">BBPOM Mataram · English Learning Session</p>
+        <h1>English Bingo Challenge</h1>
+        <p class="subtitle">Learn English Through Fun and Games!</p>
+      </div>
+    </div>
+
+    <div class="header-progress">
+      <span class="hp-count"><strong id="headerDone">0</strong><span class="hp-total">/25</span></span>
+      <span class="hp-label">Cards Completed</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="board-wrap" aria-labelledby="boardTitle">
+      <h2 id="boardTitle" class="visually-hidden">Bingo board</h2>
+      <div class="board-letters" aria-hidden="true">
+        <span>B</span><span>I</span><span>N</span><span>G</span><span>O</span>
+      </div>
+      <ol class="board" id="board" role="list"></ol>
+    </section>
+
+    <aside class="panel" aria-label="Game controls">
+      <section class="panel-block" aria-labelledby="progressTitle">
+        <div class="panel-head">
+          <h2 id="progressTitle">Progress</h2>
+          <span class="panel-count" id="panelCount">0 / 25</span>
+        </div>
+        <div class="progress-bar" id="progressBar" role="progressbar" aria-label="Cards completed" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0">
+          <span class="progress-fill" id="progressFill"></span>
+        </div>
+        <dl class="stats">
+          <div><dt>Opened</dt><dd id="statOpened">0</dd></div>
+          <div><dt>Completed</dt><dd id="statCompleted">0</dd></div>
+          <div><dt>Bingo</dt><dd id="statBingo">0</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel-block bingo-block" aria-labelledby="bingoTitle">
+        <h2 id="bingoTitle" class="visually-hidden">Bingo achievements</h2>
+        <div class="bingo-letters" id="bingoLetters" aria-hidden="true">
+          <span>B</span><span>I</span><span>N</span><span>G</span><span>O</span>
+        </div>
+        <p class="bingo-status" id="bingoStatus">No bingo yet — complete 5 cards in a line!</p>
+        <ul class="bingo-list" id="bingoList"></ul>
+      </section>
+
+      <section class="panel-block active-block" aria-labelledby="activeTitle">
+        <h2 id="activeTitle">Current Card</h2>
+        <p class="active-info" id="activeInfo">Pick a card from the board.</p>
+        <button type="button" class="btn btn-primary btn-block" id="revealBtn" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          Reveal Answer
+        </button>
+        <label class="switch">
+          <input type="checkbox" id="spotlightToggle">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-label">Spotlight view <small>(large card, good for projector)</small></span>
+        </label>
+      </section>
+
+      <section class="panel-block controls" aria-label="Game actions">
+        <button type="button" class="btn btn-ghost" id="instructionsBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+          Instructions
+        </button>
+        <button type="button" class="btn btn-ghost" id="shuffleBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+          Shuffle Cards
+        </button>
+        <button type="button" class="btn btn-danger" id="resetBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset Game
+        </button>
+      </section>
+
+      <section class="panel-block legend" aria-labelledby="legendTitle">
+        <h2 id="legendTitle">Categories</h2>
+        <ul class="legend-list" id="legendList"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>English Bingo Challenge · BBPOM Mataram</p>
+  </footer>
+
+  <!-- Bingo toast -->
+  <div class="toast" id="toast" role="status" aria-live="assertive" hidden>
+    <div class="toast-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
+    </div>
+    <div>
+      <p class="toast-title">BINGO!</p>
+      <p class="toast-text" id="toastText"></p>
+    </div>
+  </div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <!-- Screen-reader announcements -->
+  <p class="visually-hidden" id="srAnnounce" aria-live="polite"></p>
+
+  <!-- Spotlight dialog -->
+  <dialog class="dialog spotlight" id="spotlight" aria-labelledby="spotTitle">
+    <div class="dialog-head">
+      <h2 id="spotTitle">Card</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close spotlight">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="spot-stage">
+      <button type="button" class="card spot-card" id="spotCard">
+        <span class="card-inner">
+          <span class="face face-front"></span>
+          <span class="face face-back"></span>
+        </span>
+      </button>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-ghost" data-close>Back to board</button>
+      <button type="button" class="btn btn-primary" id="spotRevealBtn">Reveal Answer</button>
+    </div>
+  </dialog>
+
+  <!-- Instructions dialog -->
+  <dialog class="dialog" id="instructions" aria-labelledby="instTitle">
+    <div class="dialog-head">
+      <h2 id="instTitle">How to Play</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close instructions">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ol class="steps">
+      <li><strong>Pick a number.</strong> Click any card on the board to open its question.<span lang="id">Pilih satu kartu untuk membuka pertanyaan.</span></li>
+      <li><strong>Answer it.</strong> Think or say your answer in English before revealing.<span lang="id">Jawab dulu sebelum membuka jawaban.</span></li>
+      <li><strong>Reveal the answer.</strong> Click the card again or press <em>Reveal Answer</em>.<span lang="id">Klik kartu lagi atau tombol Reveal Answer.</span></li>
+      <li><strong>Make a line.</strong> Complete 5 cards in a row, column, or diagonal to get <strong>BINGO!</strong><span lang="id">Selesaikan 5 kartu dalam satu garis untuk BINGO.</span></li>
+    </ol>
+    <p class="dialog-note">Keyboard: use <kbd>Tab</kbd> to move between cards and <kbd>Enter</kbd> or <kbd>Space</kbd> to flip.</p>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-primary" data-close>Let's play!</button>
+    </div>
+  </dialog>
+
+  <!-- Confirm dialog -->
+  <dialog class="dialog dialog-sm" id="confirmDialog" aria-labelledby="confirmTitle">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2 id="confirmTitle">Are you sure?</h2>
+      </div>
+      <p class="dialog-text" id="confirmText"></p>
+      <div class="dialog-foot">
+        <button type="submit" class="btn btn-ghost" value="cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" value="ok" id="confirmOk">Yes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
