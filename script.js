@@ -7,48 +7,56 @@
   'use strict';
 
   /* -------------------------------------------------------
-     1. QUIZ DATA — edit questions & answers here
+     1. QUIZ DATA — static content from the session material
      -------------------------------------------------------
-     category   : greetings | help | directions | service
-     question   : shown after the card is opened
+     Edit questions & answers here. Each card:
+     category   : vocab | assist | expression | dialogue
+     question   : Indonesian question (only the core word/phrase in English)
      answer     : the correct answer (big text on the back)
-     english    : English phrase
-     indonesian : Indonesian translation
-     note       : optional tip / pronunciation guide
+     english    : English word / phrase
+     indonesian : Indonesian meaning
+     note       : pronunciation guide (cara baca)
   ------------------------------------------------------- */
   const CATEGORIES = {
-    greetings:  { label: 'Greetings',      color: '#FCE9A8' },
-    help:       { label: 'Offering Help',  color: '#CFE7F7' },
-    directions: { label: 'Directions',     color: '#D3EEDB' },
-    service:    { label: 'Public Service', color: '#F8D9CF' }
+    vocab:      { label: 'Vocabulary',          color: '#FCE9A8' },
+    assist:     { label: 'Offering Assistance', color: '#CFE7F7' },
+    expression: { label: 'Useful Expressions',  color: '#D3EEDB' },
+    dialogue:   { label: 'Dialogue',            color: '#F8D9CF' }
   };
 
   const QUIZ_DATA = [
-    { category: 'greetings',  question: 'What does "Good morning" mean?',                     answer: 'Selamat pagi',                    english: 'Good morning',                    indonesian: 'Selamat pagi',                     note: 'Used until about 12 noon. Say: gud MOR-ning.' },
-    { category: 'greetings',  question: 'How do you say "Terima kasih" in English?',          answer: 'Thank you',                       english: 'Thank you',                       indonesian: 'Terima kasih',                     note: 'More polite: "Thank you very much." Say: THANK-yoo.' },
-    { category: 'service',    question: 'What does "Please wait" mean?',                      answer: 'Silakan tunggu',                  english: 'Please wait',                     indonesian: 'Silakan tunggu',                   note: 'Softer version: "Please wait a moment."' },
-    { category: 'help',       question: 'How do you ask someone if they need help?',          answer: 'How can I help you?',             english: 'How can I help you?',             indonesian: 'Ada yang bisa saya bantu?',        note: 'Also correct: "May I help you?" — a little more formal.' },
-    { category: 'directions', question: 'What does "Parking area" mean?',                     answer: 'Area parkir',                     english: 'Parking area',                    indonesian: 'Area parkir',                      note: 'Also called "car park" (British) or "parking lot" (American).' },
-    { category: 'greetings',  question: 'How do you say "Silakan masuk" in English?',         answer: 'Please come in',                  english: 'Please come in',                  indonesian: 'Silakan masuk',                    note: 'Say it with a smile and an open-hand gesture.' },
-    { category: 'service',    question: 'What does "Appointment" mean?',                      answer: 'Janji temu',                      english: 'Appointment',                     indonesian: 'Janji temu',                       note: 'Example: "Do you have an appointment?" Say: uh-POINT-ment.' },
-    { category: 'greetings',  question: 'How do you say "Permisi" in English?',               answer: 'Excuse me',                       english: 'Excuse me',                       indonesian: 'Permisi',                          note: 'Use it to get attention or to pass someone politely.' },
-    { category: 'greetings',  question: 'What does "Have a nice day" mean?',                  answer: 'Semoga hari Anda menyenangkan',   english: 'Have a nice day',                 indonesian: 'Semoga hari Anda menyenangkan',    note: 'A friendly way to end a conversation with a visitor.' },
-    { category: 'directions', question: 'How do you ask where the parking area is?',          answer: 'Where is the parking area?',      english: 'Where is the parking area?',      indonesian: 'Di mana area parkirnya?',          note: 'Possible reply: "It’s in front of the building."' },
-    { category: 'service',    question: 'What does "Waiting room" mean?',                     answer: 'Ruang tunggu',                    english: 'Waiting room',                    indonesian: 'Ruang tunggu',                     note: 'Example: "Please take a seat in the waiting room."' },
-    { category: 'service',    question: 'How do you say "Silakan duduk" in English?',         answer: 'Please have a seat',              english: 'Please have a seat',              indonesian: 'Silakan duduk',                    note: '"Have a seat" sounds softer than "Sit down."' },
-    { category: 'directions', question: 'What does "Turn left" mean?',                        answer: 'Belok kiri',                      english: 'Turn left',                       indonesian: 'Belok kiri',                       note: 'Opposite: "Turn right" = belok kanan.' },
-    { category: 'directions', question: 'How do you say "Lurus saja" in English?',            answer: 'Go straight ahead',               english: 'Go straight ahead',               indonesian: 'Lurus saja',                       note: 'Example: "Go straight ahead, then turn right."' },
-    { category: 'directions', question: 'What does "Restroom" mean?',                         answer: 'Toilet / kamar kecil',            english: 'Restroom',                        indonesian: 'Toilet / kamar kecil',             note: 'Polite question: "Where is the restroom, please?"' },
-    { category: 'help',       question: 'How do you politely ask for a visitor’s name?', answer: 'May I have your name, please?',   english: 'May I have your name, please?',   indonesian: 'Boleh saya tahu nama Anda?',       note: '"May I…" is more polite than "What is your name?"' },
-    { category: 'service',    question: 'What does "Queue number" mean?',                     answer: 'Nomor antrean',                   english: 'Queue number',                    indonesian: 'Nomor antrean',                    note: 'Example: "Please take a queue number." Say: KYOO number.' },
-    { category: 'service',    question: 'How do you say "Silakan isi formulir ini" in English?', answer: 'Please fill out this form',    english: 'Please fill out this form',       indonesian: 'Silakan isi formulir ini',         note: '"Fill in this form" is also correct (British English).' },
-    { category: 'directions', question: 'What does "Next to" mean?',                          answer: 'Di sebelah',                      english: 'Next to',                         indonesian: 'Di sebelah',                       note: 'Example: "The counter is next to the door."' },
-    { category: 'greetings',  question: 'How do you say "Sama-sama" in English?',             answer: 'You’re welcome',             english: 'You’re welcome',             indonesian: 'Sama-sama',                        note: 'The reply to "Thank you." Casual: "No problem."' },
-    { category: 'service',    question: 'What does "Information desk" mean?',                 answer: 'Meja informasi',                  english: 'Information desk',                indonesian: 'Meja informasi',                   note: 'Example: "Please ask at the information desk."' },
-    { category: 'help',       question: 'How do you offer to show someone the way?',          answer: 'Let me show you the way',         english: 'Let me show you the way',         indonesian: 'Mari saya tunjukkan jalannya',     note: 'Use it while walking with the visitor to the place.' },
-    { category: 'help',       question: 'How do you say "Mohon maaf atas ketidaknyamanannya"?', answer: 'Sorry for the inconvenience',  english: 'Sorry for the inconvenience',     indonesian: 'Mohon maaf atas ketidaknyamanannya', note: 'More formal: "We apologize for the inconvenience."' },
-    { category: 'directions', question: 'What does "Upstairs" mean?',                         answer: 'Di lantai atas',                  english: 'Upstairs',                        indonesian: 'Di lantai atas',                   note: 'Opposite: "Downstairs" = di lantai bawah.' },
-    { category: 'help',       question: 'How do you politely ask someone to repeat?',         answer: 'Could you repeat that, please?',  english: 'Could you repeat that, please?',  indonesian: 'Bisakah Anda mengulanginya?',      note: 'Also: "Sorry, could you say that again?"' }
+    // A. Welcoming and Asking Visitors' Needs — vocabulary
+    { category: 'vocab', question: 'Apa arti kata "Visitor"?',                 answer: 'Pengunjung / tamu', english: 'Visitor',     indonesian: 'Pengunjung / tamu', note: 'Cara baca: Vi-ze-ter' },
+    { category: 'vocab', question: 'Apa bahasa Inggris dari "Tujuan"?',       answer: 'Purpose',           english: 'Purpose',     indonesian: 'Tujuan',            note: 'Cara baca: Per-pes' },
+    { category: 'vocab', question: 'Apa arti kata "Appointment"?',             answer: 'Janji temu',        english: 'Appointment', indonesian: 'Janji temu',        note: 'Cara baca: E-poin-men' },
+    { category: 'vocab', question: 'Apa bahasa Inggris dari "Petugas"?',      answer: 'Officer',           english: 'Officer',     indonesian: 'Petugas',           note: 'Cara baca: Of-i-ser' },
+    { category: 'vocab', question: 'Apa arti kata "Need"?',                    answer: 'Kebutuhan',         english: 'Need',        indonesian: 'Kebutuhan',         note: 'Cara baca: Niid' },
+    { category: 'vocab', question: 'Apa bahasa Inggris dari "Menunggu"?',     answer: 'Wait',              english: 'Wait',        indonesian: 'Menunggu',          note: 'Cara baca: We-it' },
+    { category: 'vocab', question: 'Apa arti kata "Check"?',                   answer: 'Memeriksa',         english: 'Check',       indonesian: 'Memeriksa',         note: 'Cara baca: Cek' },
+    { category: 'vocab', question: 'Apa bahasa Inggris dari "Pertemuan"?',    answer: 'Meeting',           english: 'Meeting',     indonesian: 'Pertemuan',         note: 'Cara baca: Mi-ting' },
+
+    // B. Offering Assistance Phrases
+    { category: 'assist', question: 'Apa arti "Walking stick"?',                answer: 'Tongkat pandu',  english: 'Walking stick', indonesian: 'Tongkat pandu',  note: 'Cara baca: Wo-king stik' },
+    { category: 'assist', question: 'Apa bahasa Inggris dari "Kursi roda"?',   answer: 'Wheelchair',     english: 'Wheelchair',    indonesian: 'Kursi roda',     note: 'Cara baca: Wil-cher' },
+    { category: 'assist', question: 'Apa arti "Follow me"?',                    answer: 'Ikuti saya',     english: 'Follow me',     indonesian: 'Ikuti saya',     note: 'Cara baca: Fo-lo mi' },
+    { category: 'assist', question: 'Apa bahasa Inggris dari "Lewat sini"?',   answer: 'This way',       english: 'This way',      indonesian: 'Lewat sini',     note: 'Cara baca: Dis wei' },
+    { category: 'assist', question: 'Apa arti "No problem"?',                   answer: 'Tidak masalah',  english: 'No problem',    indonesian: 'Tidak masalah',  note: 'Cara baca: Nou prob-lem' },
+    { category: 'assist', question: 'Apa arti "Parking line"?',                 answer: 'Jalur parkir',   english: 'Parking line',  indonesian: 'Jalur parkir',   note: 'Cara baca: Par-king la-in' },
+
+    // 2. Useful Expressions
+    { category: 'expression', question: 'Apa bahasa Inggris dari "Apa tujuan kedatangan Anda?"', answer: 'What is the purpose of your visit?', english: 'What is the purpose of your visit?', indonesian: 'Apa tujuan kedatangan Anda?', note: 'Cara baca: Wat iz de per-pes ev yor vi-zit?' },
+    { category: 'expression', question: 'Apa arti "What do you need?"?',                       answer: 'Apa yang Anda butuhkan?',  english: 'What do you need?',            indonesian: 'Apa yang Anda butuhkan?',                 note: 'Cara baca: Wat du yu niid?' },
+    { category: 'expression', question: 'Apa bahasa Inggris dari "Mohon tunggu sebentar"?',    answer: 'Please wait a moment.',    english: 'Please wait a moment.',        indonesian: 'Mohon tunggu sebentar',                   note: 'Cara baca: Pliiz weit e mou-men' },
+    { category: 'expression', question: 'Apa arti "Please follow me"?',                         answer: 'Silakan ikuti saya',       english: 'Please follow me.',            indonesian: 'Silakan ikuti saya',                      note: 'Cara baca: Pliiz fo-lo mi' },
+    { category: 'expression', question: 'Apa bahasa Inggris dari "Itu ada di sebelah sana"?',  answer: 'It is over there.',        english: 'It is over there.',            indonesian: 'Itu ada di sebelah sana',                 note: 'Cara baca: It iz ou-ver der' },
+    { category: 'expression', question: 'Apa arti "Let me check with the officer"?',            answer: 'Izinkan saya memeriksanya kepada petugas', english: 'Let me check with the officer.', indonesian: 'Izinkan saya memeriksanya kepada petugas', note: 'Cara baca: Let mi cek wid di of-i-ser' },
+
+    // 3. Simulation Dialogues
+    { category: 'dialogue', question: 'Sambut tamu dalam bahasa Inggris: "Selamat pagi. Selamat datang di BBPOM Mataram."', answer: 'Good morning. Welcome to BBPOM Mataram.', english: 'Good morning. Welcome to BBPOM Mataram.', indonesian: 'Selamat pagi. Selamat datang di BBPOM Mataram.', note: 'Cara baca: Gud mor-ning, wel-kam tu BBPOM Mataram' },
+    { category: 'dialogue', question: 'Apa bahasa Inggris dari "Ada yang bisa saya bantu?"?',   answer: 'How can I help you?',      english: 'How can I help you?',          indonesian: 'Ada yang bisa saya bantu?',               note: 'Cara baca: Hau ken ai help yu?' },
+    { category: 'dialogue', question: 'Apa arti "I have an appointment with someone"?',          answer: 'Saya memiliki janji temu dengan seseorang', english: 'I have an appointment with someone.', indonesian: 'Saya memiliki janji temu dengan seseorang.', note: 'Cara baca: Ai hev en e-point-ment with sam-wan' },
+    { category: 'dialogue', question: 'Apa bahasa Inggris dari "Silakan duduk"?',               answer: 'Please have a seat.',      english: 'Please have a seat.',          indonesian: 'Silakan duduk.',                          note: 'Cara baca: Pliz hev e sit' },
+    { category: 'dialogue', question: 'Apa arti "Have a nice day!"?',                            answer: 'Semoga hari Anda menyenangkan!', english: 'Have a nice day!',        indonesian: 'Semoga hari Anda menyenangkan!',          note: 'Cara baca: Hev e nais dei' }
   ];
 
   /* -------------------------------------------------------
@@ -150,6 +158,8 @@
   const itemAt = (pos) => QUIZ_DATA[state.order[pos]];
   const catLabel = (item) => (CATEGORIES[item.category] || { label: item.category }).label;
   const useSpotlight = () => el.spotlightToggle.checked;
+  // spotlight is switched on automatically when board cards are too small to read
+  const cardsTooSmall = () => narrowScreen.matches || (cardEls[0] && cardEls[0].getBoundingClientRect().width < 150);
 
   function announce(text) {
     el.sr.textContent = '';
@@ -187,6 +197,12 @@
   const ICON_TAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.9-2.5L4.3 15.3a1.5 1.5 0 0 1 2.4-1.8L9 16"/></svg>';
   const ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
+  // adds a size class so long sentences shrink instead of overflowing
+  function lenClass(text, long, xlong) {
+    const n = String(text).length;
+    return n > xlong ? ' is-xlong' : n > long ? ' is-long' : '';
+  }
+
   function coverHTML(pos, item) {
     return `
       <span class="cover-top">
@@ -202,23 +218,25 @@
         <span class="num-badge">${pos + 1}</span>
         <span class="chip">${esc(catLabel(item))}</span>
       </span>
-      <span class="q-text">${esc(item.question)}</span>
+      <span class="q-text${lenClass(item.question, 46, 70)}">${esc(item.question)}</span>
       <span class="mini">?</span>
       <span class="hint">${ICON_EYE}<span>Click again to reveal the answer.</span></span>`;
   }
 
   function answerHTML(pos, item) {
     const note = item.note ? `<span class="a-note">${esc(item.note)}</span>` : '';
+    // show only the row that is not already the big answer (avoids repeating it)
+    const same = (a, b) => a.replace(/[.!?]+$/, '').trim().toLowerCase() === b.replace(/[.!?]+$/, '').trim().toLowerCase();
+    const rows = [];
+    if (!same(item.english, item.answer)) rows.push(`<dt>EN</dt><dd>${esc(item.english)}</dd>`);
+    if (!same(item.indonesian, item.answer)) rows.push(`<dt>ID</dt><dd>${esc(item.indonesian)}</dd>`);
     return `
       <span class="face-head">
         <span class="answer-label"><span class="num-badge">${pos + 1}</span><span>Correct Answer</span></span>
         <span class="done-badge" title="Completed">${ICON_CHECK}</span>
       </span>
-      <span class="a-text">${esc(item.answer)}</span>
-      <dl class="pair">
-        <dt>EN</dt><dd>${esc(item.english)}</dd>
-        <dt>ID</dt><dd>${esc(item.indonesian)}</dd>
-      </dl>
+      <span class="a-text${lenClass(item.answer, 22, 34)}">${esc(item.answer)}</span>
+      ${rows.length ? `<dl class="pair${lenClass(item.english + item.indonesian, 60, 999)}">${rows.join('')}</dl>` : ''}
       ${note}
       <span class="mini">✓</span>`;
   }
@@ -627,8 +645,12 @@
     });
 
     el.spotlightToggle.addEventListener('change', () => { state.spotlightTouched = true; });
-    narrowScreen.addEventListener('change', (e) => {
-      if (!state.spotlightTouched) el.spotlightToggle.checked = e.matches;
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (!state.spotlightTouched) el.spotlightToggle.checked = cardsTooSmall();
+      }, 150);
     });
 
     el.instructionsBtn.addEventListener('click', () => el.instructions.showModal());
@@ -643,8 +665,8 @@
      14. INIT
   ------------------------------------------------------- */
   function init() {
-    el.spotlightToggle.checked = narrowScreen.matches; // phones use spotlight by default
     buildBoard();
+    el.spotlightToggle.checked = cardsTooSmall(); // phones / small cards use spotlight by default
     buildLegend();
     bindEvents();
     updateUI();

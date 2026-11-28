@@ -145,7 +145,7 @@ h1 {
   margin: 0 auto;
   padding: 6px clamp(16px, 3vw, 32px) 28px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) 280px;
   gap: 28px;
   align-items: start;
 }
@@ -153,7 +153,7 @@ h1 {
 .board-wrap {
   width: 100%;
   /* keep the full board visible on a projector / laptop screen */
-  max-width: max(520px, calc((100svh - 200px) * 1.18));
+  max-width: max(560px, calc((100svh - 185px) * 1.2));
   margin: 0 auto;
 }
 
@@ -196,10 +196,10 @@ h1 {
   -webkit-tap-highlight-color: transparent;
 }
 
-.card[data-cat="greetings"]  { --cat-bg: var(--yellow); --cat-ink: var(--yellow-ink); }
-.card[data-cat="help"]       { --cat-bg: var(--sky);    --cat-ink: var(--sky-ink); }
-.card[data-cat="directions"] { --cat-bg: var(--green);  --cat-ink: var(--green-ink); }
-.card[data-cat="service"]    { --cat-bg: var(--peach);  --cat-ink: var(--peach-ink); }
+.card[data-cat="vocab"]      { --cat-bg: var(--yellow); --cat-ink: var(--yellow-ink); }
+.card[data-cat="assist"]     { --cat-bg: var(--sky);    --cat-ink: var(--sky-ink); }
+.card[data-cat="expression"] { --cat-bg: var(--green);  --cat-ink: var(--green-ink); }
+.card[data-cat="dialogue"]   { --cat-bg: var(--peach);  --cat-ink: var(--peach-ink); }
 
 /* gold ring for cards that are part of a bingo line */
 .card::before {
@@ -341,7 +341,7 @@ h1 {
   display: flex;
   align-items: center;
   margin: 3cqi 0;
-  font-size: max(11px, 8.6cqi);
+  font-size: max(12px, 9cqi);
   font-weight: 800;
   line-height: 1.22;
   color: var(--navy);
@@ -360,11 +360,14 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: .35em;
-  font-size: max(9px, 5cqi);
+  font-size: max(8.5px, 4.6cqi);
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: .05em;
+  letter-spacing: .02em;
   color: var(--green-ink);
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .done-badge {
@@ -392,7 +395,7 @@ h1 {
   grid-template-columns: auto 1fr;
   gap: .15em .5em;
   margin: 0;
-  font-size: max(9px, 5.4cqi);
+  font-size: max(10px, 5.8cqi);
   line-height: 1.25;
 }
 .pair dt {
@@ -418,14 +421,24 @@ h1 {
   overflow: hidden;
 }
 
+/* long sentences shrink to stay inside the card */
+.q-text.is-long  { font-size: max(11px, 7.4cqi); }
+.q-text.is-xlong { font-size: max(10px, 6.4cqi); }
+.a-text.is-long  { font-size: max(11px, 7.6cqi); }
+.a-text.is-xlong { font-size: max(10px, 6.6cqi); }
+.pair.is-long    { font-size: max(9px, 5cqi); }
+
 /* mini state (only on very small cards) */
 .mini { display: none; }
 
 /* Medium cards: hide secondary text */
-@container (max-width: 205px) {
+@container (max-width: 150px) {
   .a-note { display: none; }
 }
-@container (max-width: 165px) {
+@container (max-width: 230px) {
+  .a-note { -webkit-line-clamp: 2; }
+}
+@container (max-width: 135px) {
   .face .hint span { display: none; }
   .pair { display: none; }
   .face-answer .a-text { font-size: max(11px, 11cqi); margin-top: 4cqi; }
@@ -803,6 +816,10 @@ kbd {
 .spot-card .face { padding: 6cqi; }
 .spot-card .q-text { font-size: max(18px, 6.6cqi); }
 .spot-card .a-text { font-size: max(18px, 7cqi); }
+.spot-card .q-text.is-long,
+.spot-card .q-text.is-xlong { font-size: max(16px, 5.6cqi); }
+.spot-card .a-text.is-long,
+.spot-card .a-text.is-xlong { font-size: max(16px, 5.8cqi); }
 .spot-card .pair { font-size: max(13px, 3.6cqi); }
 .spot-card .a-note { font-size: max(12px, 3.2cqi); -webkit-line-clamp: 4; display: -webkit-box; }
 .spot-card .chip,
