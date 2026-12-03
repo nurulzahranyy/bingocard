@@ -7,7 +7,7 @@
   'use strict';
 
   /* -------------------------------------------------------
-     1. QUIZ DATA — static content from the session material
+     1. QUIZ DATA — static content from Session 2 material (Service Procedure & Job-Specific Knowledge)
      -------------------------------------------------------
      Edit questions & answers here. Each card:
      category   : vocab | assist | expression | dialogue
@@ -26,37 +26,37 @@
 
   const QUIZ_DATA = [
     // A. Welcoming and Asking Visitors' Needs — vocabulary
-    { category: 'vocab', question: 'Apa arti kata "Visitor"?',                 answer: 'Pengunjung / tamu', english: 'Visitor',     indonesian: 'Pengunjung / tamu', note: 'Cara baca: Vi-ze-ter' },
-    { category: 'vocab', question: 'Apa bahasa Inggris dari "Tujuan"?',       answer: 'Purpose',           english: 'Purpose',     indonesian: 'Tujuan',            note: 'Cara baca: Per-pes' },
-    { category: 'vocab', question: 'Apa arti kata "Appointment"?',             answer: 'Janji temu',        english: 'Appointment', indonesian: 'Janji temu',        note: 'Cara baca: E-poin-men' },
-    { category: 'vocab', question: 'Apa bahasa Inggris dari "Petugas"?',      answer: 'Officer',           english: 'Officer',     indonesian: 'Petugas',           note: 'Cara baca: Of-i-ser' },
-    { category: 'vocab', question: 'Apa arti kata "Need"?',                    answer: 'Kebutuhan',         english: 'Need',        indonesian: 'Kebutuhan',         note: 'Cara baca: Niid' },
-    { category: 'vocab', question: 'Apa bahasa Inggris dari "Menunggu"?',     answer: 'Wait',              english: 'Wait',        indonesian: 'Menunggu',          note: 'Cara baca: We-it' },
-    { category: 'vocab', question: 'Apa arti kata "Check"?',                   answer: 'Memeriksa',         english: 'Check',       indonesian: 'Memeriksa',         note: 'Cara baca: Cek' },
-    { category: 'vocab', question: 'Apa bahasa Inggris dari "Pertemuan"?',    answer: 'Meeting',           english: 'Meeting',     indonesian: 'Pertemuan',         note: 'Cara baca: Mi-ting' },
+    { category: "vocab", question: "Apa arti kata \"Visit\"?", answer: "Kunjungan", english: "Visit", indonesian: "Kunjungan", note: "Cara baca: Vi-zit" },
+    { category: "vocab", question: "Apa bahasa Inggris dari \"Pengunjung\"?", answer: "Visitor", english: "Visitor", indonesian: "Pengunjung / tamu", note: "Cara baca: Vi-ze-ter" },
+    { category: "vocab", question: "Apa arti kata \"Purpose\"?", answer: "Tujuan", english: "Purpose", indonesian: "Tujuan", note: "Cara baca: Per-pes" },
+    { category: "vocab", question: "Apa bahasa Inggris dari \"Kebutuhan\"?", answer: "Need", english: "Need", indonesian: "Kebutuhan", note: "Cara baca: Niid" },
+    { category: "vocab", question: "Apa arti kata \"Officer\"?", answer: "Petugas", english: "Officer", indonesian: "Petugas", note: "Cara baca: Of-i-ser" },
+    { category: "vocab", question: "Apa bahasa Inggris dari \"Disabilitas\"?", answer: "Disability", english: "Disability", indonesian: "Disabilitas", note: "Cara baca: Dis-a-bi-li-ti" },
+    { category: "vocab", question: "Apa arti kata \"Key\"?", answer: "Kunci", english: "Key", indonesian: "Kunci", note: "Cara baca: Kii" },
+    { category: "vocab", question: "Apa bahasa Inggris dari \"Hari ini\"?", answer: "Today", english: "Today", indonesian: "Hari ini", note: "Cara baca: Tu-dei" },
 
     // B. Offering Assistance Phrases
-    { category: 'assist', question: 'Apa arti "Walking stick"?',                answer: 'Tongkat pandu',  english: 'Walking stick', indonesian: 'Tongkat pandu',  note: 'Cara baca: Wo-king stik' },
-    { category: 'assist', question: 'Apa bahasa Inggris dari "Kursi roda"?',   answer: 'Wheelchair',     english: 'Wheelchair',    indonesian: 'Kursi roda',     note: 'Cara baca: Wil-cher' },
-    { category: 'assist', question: 'Apa arti "Follow me"?',                    answer: 'Ikuti saya',     english: 'Follow me',     indonesian: 'Ikuti saya',     note: 'Cara baca: Fo-lo mi' },
-    { category: 'assist', question: 'Apa bahasa Inggris dari "Lewat sini"?',   answer: 'This way',       english: 'This way',      indonesian: 'Lewat sini',     note: 'Cara baca: Dis wei' },
-    { category: 'assist', question: 'Apa arti "No problem"?',                   answer: 'Tidak masalah',  english: 'No problem',    indonesian: 'Tidak masalah',  note: 'Cara baca: Nou prob-lem' },
-    { category: 'assist', question: 'Apa arti "Parking line"?',                 answer: 'Jalur parkir',   english: 'Parking line',  indonesian: 'Jalur parkir',   note: 'Cara baca: Par-king la-in' },
+    { category: "assist", question: "Apa bahasa Inggris dari \"Tongkat pandu\"?", answer: "Walking stick", english: "Walking stick", indonesian: "Tongkat pandu", note: "Cara baca: Wo-king stik" },
+    { category: "assist", question: "Apa arti \"Wheelchair\"?", answer: "Kursi roda", english: "Wheelchair", indonesian: "Kursi roda", note: "Cara baca: Wil-cher" },
+    { category: "assist", question: "Apa arti \"Priority seat\"?", answer: "Kursi prioritas", english: "Priority seat", indonesian: "Kursi prioritas", note: "Cara baca: Prai-o-ri-ti siit" },
+    { category: "assist", question: "Apa bahasa Inggris dari \"Penuntun jalan\"?", answer: "Guiding block", english: "Guiding block", indonesian: "Penuntun jalan", note: "Cara baca: Ga-i-ding blok" },
+    { category: "assist", question: "Apa bahasa Inggris dari \"Di sebelah sana\"?", answer: "Over there", english: "Over there", indonesian: "Di sebelah sana", note: "Cara baca: Ou-ver der" },
+    { category: "assist", question: "Apa arti \"This way\"?", answer: "Lewat sini", english: "This way", indonesian: "Lewat sini", note: "Cara baca: Dis wei" },
 
     // 2. Useful Expressions
-    { category: 'expression', question: 'Apa bahasa Inggris dari "Apa tujuan kedatangan Anda?"', answer: 'What is the purpose of your visit?', english: 'What is the purpose of your visit?', indonesian: 'Apa tujuan kedatangan Anda?', note: 'Cara baca: Wat iz de per-pes ev yor vi-zit?' },
-    { category: 'expression', question: 'Apa arti "What do you need?"?',                       answer: 'Apa yang Anda butuhkan?',  english: 'What do you need?',            indonesian: 'Apa yang Anda butuhkan?',                 note: 'Cara baca: Wat du yu niid?' },
-    { category: 'expression', question: 'Apa bahasa Inggris dari "Mohon tunggu sebentar"?',    answer: 'Please wait a moment.',    english: 'Please wait a moment.',        indonesian: 'Mohon tunggu sebentar',                   note: 'Cara baca: Pliiz weit e mou-men' },
-    { category: 'expression', question: 'Apa arti "Please follow me"?',                         answer: 'Silakan ikuti saya',       english: 'Please follow me.',            indonesian: 'Silakan ikuti saya',                      note: 'Cara baca: Pliiz fo-lo mi' },
-    { category: 'expression', question: 'Apa bahasa Inggris dari "Itu ada di sebelah sana"?',  answer: 'It is over there.',        english: 'It is over there.',            indonesian: 'Itu ada di sebelah sana',                 note: 'Cara baca: It iz ou-ver der' },
-    { category: 'expression', question: 'Apa arti "Let me check with the officer"?',            answer: 'Izinkan saya memeriksanya kepada petugas', english: 'Let me check with the officer.', indonesian: 'Izinkan saya memeriksanya kepada petugas', note: 'Cara baca: Let mi cek wid di of-i-ser' },
+    { category: "expression", question: "Apa arti \"What is the purpose of your visit?\"", answer: "Apa tujuan kedatangan Anda?", english: "What is the purpose of your visit?", indonesian: "Apa tujuan kedatangan Anda?", note: "Cara baca: Wat iz de per-pes ev yor vi-zit?" },
+    { category: "expression", question: "Apa bahasa Inggris dari \"Apa yang Anda butuhkan?\"", answer: "What do you need?", english: "What do you need?", indonesian: "Apa yang Anda butuhkan?", note: "Cara baca: Wat du yu niid?" },
+    { category: "expression", question: "Apa arti \"Please wait a moment.\"?", answer: "Mohon tunggu sebentar", english: "Please wait a moment.", indonesian: "Mohon tunggu sebentar", note: "Cara baca: Pliiz weit e mou-men" },
+    { category: "expression", question: "Apa bahasa Inggris dari \"Silakan ikuti saya\"?", answer: "Please follow me.", english: "Please follow me.", indonesian: "Silakan ikuti saya", note: "Cara baca: Pliiz fo-lo mi" },
 
-    // 3. Simulation Dialogues
-    { category: 'dialogue', question: 'Sambut tamu dalam bahasa Inggris: "Selamat pagi. Selamat datang di BBPOM Mataram."', answer: 'Good morning. Welcome to BBPOM Mataram.', english: 'Good morning. Welcome to BBPOM Mataram.', indonesian: 'Selamat pagi. Selamat datang di BBPOM Mataram.', note: 'Cara baca: Gud mor-ning, wel-kam tu BBPOM Mataram' },
-    { category: 'dialogue', question: 'Apa bahasa Inggris dari "Ada yang bisa saya bantu?"?',   answer: 'How can I help you?',      english: 'How can I help you?',          indonesian: 'Ada yang bisa saya bantu?',               note: 'Cara baca: Hau ken ai help yu?' },
-    { category: 'dialogue', question: 'Apa arti "I have an appointment with someone"?',          answer: 'Saya memiliki janji temu dengan seseorang', english: 'I have an appointment with someone.', indonesian: 'Saya memiliki janji temu dengan seseorang.', note: 'Cara baca: Ai hev en e-point-ment with sam-wan' },
-    { category: 'dialogue', question: 'Apa bahasa Inggris dari "Silakan duduk"?',               answer: 'Please have a seat.',      english: 'Please have a seat.',          indonesian: 'Silakan duduk.',                          note: 'Cara baca: Pliz hev e sit' },
-    { category: 'dialogue', question: 'Apa arti "Have a nice day!"?',                            answer: 'Semoga hari Anda menyenangkan!', english: 'Have a nice day!',        indonesian: 'Semoga hari Anda menyenangkan!',          note: 'Cara baca: Hev e nais dei' }
+    // 3. Simulation Dialogues (Situasi 1–3)
+    { category: "dialogue", question: "Bagaimana tamu bertanya \"Di mana saya bisa parkir?\" dalam bahasa Inggris?", answer: "Where can I park?", english: "Where can I park?", indonesian: "Di mana saya bisa parkir?", note: "Cara baca: wer ken ai park" },
+    { category: "dialogue", question: "Apa arti \"The parking area is on the left.\"?", answer: "Area parkir ada di sebelah kiri.", english: "The parking area is on the left.", indonesian: "Area parkir ada di sebelah kiri.", note: "Cara baca: de par-king e-ri-a is on de left" },
+    { category: "dialogue", question: "Apa bahasa Inggris dari \"Boleh saya parkirkan mobil Anda?\"", answer: "Can I park your car for you?", english: "Can I park your car for you?", indonesian: "Boleh saya parkirkan mobil Anda?", note: "Cara baca: ken ai park yor kar for yu" },
+    { category: "dialogue", question: "Apa arti \"May I have your key?\"", answer: "Boleh saya minta kuncinya?", english: "May I have your key?", indonesian: "Boleh saya minta kuncinya?", note: "Cara baca: mei ai hev yor ki" },
+    { category: "dialogue", question: "Apa arti \"It is hard for me to walk.\"?", answer: "Saya sulit berjalan.", english: "It is hard for me to walk.", indonesian: "Saya sulit berjalan.", note: "Cara baca: it is hard for mi tu wok" },
+    { category: "dialogue", question: "Apa bahasa Inggris dari \"Mau pakai kursi roda?\"", answer: "Would you like a wheelchair?", english: "Would you like a wheelchair?", indonesian: "Mau pakai kursi roda?", note: "Cara baca: wud yu laik a wil-cher" },
+    { category: "dialogue", question: "Apa bahasa Inggris dari \"Ada yang bisa saya bantu?\" (Situasi 3)", answer: "Is there anything I can help you with?", english: "Is there anything I can help you with?", indonesian: "Ada yang bisa saya bantu?", note: "Cara baca: is der e-ni-thing ai ken help yu wid" }
   ];
 
   /* -------------------------------------------------------
@@ -218,7 +218,7 @@
         <span class="num-badge">${pos + 1}</span>
         <span class="chip">${esc(catLabel(item))}</span>
       </span>
-      <span class="q-text${lenClass(item.question, 46, 70)}">${esc(item.question)}</span>
+      <span class="q-text${lenClass(item.question, 38, 66)}">${esc(item.question)}</span>
       <span class="mini">?</span>
       <span class="hint">${ICON_EYE}<span>Click again to reveal the answer.</span></span>`;
   }
